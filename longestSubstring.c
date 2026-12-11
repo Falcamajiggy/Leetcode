@@ -1,12 +1,14 @@
 //Problem 3 - Medium
 //Given an string s find the longest substring without repeating characters
 #include <stdio.h>
+#include <string.h>
 
 int lengthOfLongestSubstring(char * s);
 int cmp(char a, char b);
+void addChar(char * s, char c);
 
 int main(){
-    char * a = "abcabcbb";
+    char * a = "pwwkew";
 
     int aLen = lengthOfLongestSubstring(a);
     printf("\n%d", aLen);
@@ -17,25 +19,30 @@ int lengthOfLongestSubstring(char * s){
     int len = 0;
     int i = 0;
     int same = 0;
+    int temp = 0;
+
+    char blacklist[27] = "";
 
     while(s[i] != '\0'){
-        // if(s[i+1] == s[i]){
-        //     i++;
-        // }else{
-        //     len++;
-        //     i++;
-        // }
-        same = cmp(s[i], s[i+1]);
-        if(same){
-            len += same;
-        }else{
-            len = 0;
+        if(strchr(blacklist, s[i])){
+            same = cmp(s[i], s[i+1]);
+            if(same){
+                len += same;
+            }else{
+                len = 0;
+            }
         }
+
+        addChar(blacklist, s[i]);
         i++;
-        printf("\nLoop Count: %d\tlen value: %d", i, len);
+        printf("\nLoop Count: %d\tlen value: %d\tTemp value: %d", i, len, temp);
+        if(temp < len){
+            temp = len;
+        }
     }
 
-    return len;
+    printf("\nBlacklist: %s", blacklist);
+    return temp;
 }
 
 int cmp(char a, char b){
@@ -44,4 +51,10 @@ int cmp(char a, char b){
     }else{
         return 1;
     }
+}
+
+void addChar(char *s, char c) {
+    while (*s++);
+    *(s - 1) = c;
+    *s = '\0';
 }

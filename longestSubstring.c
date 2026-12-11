@@ -2,6 +2,7 @@
 //Given an string s find the longest substring without repeating characters
 #include <stdio.h>
 #include <string.h>
+#include <stdlib.h>
 
 int lengthOfLongestSubstring(char * s);
 int cmp(char a, char b);
@@ -24,24 +25,28 @@ int lengthOfLongestSubstring(char * s){
     char blacklist[27] = "";
 
     while(s[i] != '\0'){
-        if(strchr(blacklist, s[i])){
+        printf("\nLoop Count: %d\tlen value: %d\tTemp value: %d\ts[i]: %c", i, len, temp, s[i]);
+
+        if(strchr(blacklist, s[i]) != NULL){
             same = cmp(s[i], s[i+1]);
-            if(same){
+            if(same == 1){
                 len += same;
-            }else{
+            }else if(same == 0){
                 len = 0;
+                // strcpy(blacklist, "")
+                // blacklist[0] =
+                printf("Hello");
             }
         }
 
         addChar(blacklist, s[i]);
         i++;
-        printf("\nLoop Count: %d\tlen value: %d\tTemp value: %d", i, len, temp);
         if(temp < len){
             temp = len;
         }
+        printf("\nBlacklist: %s", blacklist);
     }
 
-    printf("\nBlacklist: %s", blacklist);
     return temp;
 }
 
@@ -58,3 +63,4 @@ void addChar(char *s, char c) {
     *(s - 1) = c;
     *s = '\0';
 }
+

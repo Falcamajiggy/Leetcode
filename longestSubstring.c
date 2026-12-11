@@ -26,6 +26,7 @@ int lengthOfLongestSubstring(char * s){
 
     while(s[i] != '\0'){
         printf("\nLoop Count: %d\tlen value: %d\tTemp value: %d\ts[i]: %c", i, len, temp, s[i]);
+        printf("\nBlacklist: %s", blacklist);
 
         if(strchr(blacklist, s[i]) != NULL){
             same = cmp(s[i], s[i+1]);
@@ -44,7 +45,6 @@ int lengthOfLongestSubstring(char * s){
         if(temp < len){
             temp = len;
         }
-        printf("\nBlacklist: %s", blacklist);
     }
 
     return temp;

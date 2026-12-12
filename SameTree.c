@@ -14,6 +14,15 @@ int main(){
 }
 
 bool isSameTree(struct TreeNode* p, struct TreeNode* q){
+    int pVals[] = {};
+    int qVals[] = {};
+
+    struct TreeNode* pTemp = p;
+    struct TreeNode* qTemp = q;
+
+    while(temp != NULL){
+        
+    }
 
 }
 

@@ -14,9 +14,9 @@ int main(){
 }
 
 int myAtoi(char * s){
-    long int temp = 0;
+    double temp = 0;
     int negative = 1;
-    int sLen = 0;
+    double sLen = 0;
     int changed = 0;
 
     int j = 0;
@@ -27,14 +27,15 @@ int myAtoi(char * s){
 
     int i = 0;
     while(s[i] != '\0'){
-        if(s[i] == 32){
+        printf("Temp: %d\t\tPow(10, sLen): %.1f\t\t(s[i]): %c\n", temp, pow(10, sLen),(s[i]));
+        if(s[i] == ' '){
             i++;
             sLen--;
         }else if(s[i] == '-'){
             if(!changed){
                 negative = -1;
-                sLen--;
                 i++;
+                sLen--;
             }else{
                 return ((temp * negative) / 10) / pow(10, sLen);
             }
@@ -46,7 +47,6 @@ int myAtoi(char * s){
             sLen--;
             changed = 1;
         }
-        printf("Temp: %d\n", temp);
     }
 
 

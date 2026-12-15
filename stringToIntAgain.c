@@ -16,6 +16,17 @@ int main(){
 int myAtoi(char * s){
     double temp = 0;
 
-    
+    int i = 0;
+    int j = 0;
+    int sLen = 0;
+    while(s[j] != '\0'){
+        sLen++;
+        j++;
+    }
+    while(s[i] == ' '){
+        i++;
+        sLen--;
+    }
 
+    return temp;
 }
